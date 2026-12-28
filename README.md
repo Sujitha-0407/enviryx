@@ -14,27 +14,33 @@ People often don't know where to report a civic problem or what happened after t
 | 🛡️ Admin | Manage all complaints, block users, post notices |
 
 ## 🔄 How a complaint flows
-```mermaid
-flowchart TD
-    A([Citizen logs in]) --> B[File complaint: form or voice]
-    B --> C[Add location and photos]
-    C --> D[Rule-based photo screening]
-    D --> E[(Saved in database)]
-    E --> F[Department officer reviews]
-    F --> G{Decision}
-    G -->|Work needed| H[In progress]
-    H --> I[Resolved]
-    G -->|Fake evidence| J[Rejected]
-    I --> K([Citizen sees the status])
-    J --> K
+```
+Citizen logs in
+      ↓
+Files complaint (form or voice)
+      ↓
+Adds location and photos
+      ↓
+Photo screening (rule-based)
+      ↓
+Saved in database
+      ↓
+Department officer reviews
+      ↓
+In progress → Resolved   (or Rejected)
+      ↓
+Citizen sees the status
 ```
 
 ## 🏗️ Architecture
-```mermaid
-flowchart LR
-    UI[React frontend] -->|REST API| API[Express server]
-    API --> AUTH[Login and role checks]
-    AUTH --> DB[(SQLite)]
+```
+React frontend
+      ↓  REST API
+Express server
+      ↓
+Login and role checks
+      ↓
+SQLite database
 ```
 
 ## 🗄️ Database
